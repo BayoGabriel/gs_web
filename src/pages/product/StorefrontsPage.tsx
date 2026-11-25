@@ -4,8 +4,7 @@ import { PageFaq } from '../../components/layout/PageFaq'
 import { PageHero } from '../../components/layout/PageHero'
 import { DeviceFrame } from '../../components/ui/DeviceFrame'
 import { storefronts } from '../../content/product'
-import { OrderTrackingMockup } from '../../features/storefront/OrderTrackingMockup'
-import { StoreMockup } from '../../features/storefront/StoreMockup'
+import { Photo } from '../../components/ui/Photo'
 import { useDocumentMeta } from '../../hooks/useDocumentMeta'
 
 const [customise, experience, share, policies] = storefronts.sections
@@ -21,8 +20,8 @@ export default function StorefrontsPage() {
       />
       <section className="bg-bg pb-14 sm:pb-20">
         <div className="mx-auto grid w-full max-w-[var(--container)] items-start gap-8 px-4 sm:px-6 lg:grid-cols-[3fr_2fr] lg:px-8">
-          <DeviceFrame url="amara.gitshop.co"><StoreMockup /></DeviceFrame>
-          <DeviceFrame kind="phone" className="mx-auto w-full max-w-xs"><OrderTrackingMockup /></DeviceFrame>
+          <DeviceFrame url="amara.gitshop.co"><Photo slot="store-home" /></DeviceFrame>
+          <DeviceFrame kind="phone" className="mx-auto w-full max-w-xs"><Photo slot="store-order-mobile" /></DeviceFrame>
         </div>
       </section>
       <DetailSection {...customise} tone="surface" image="storefront-1" />

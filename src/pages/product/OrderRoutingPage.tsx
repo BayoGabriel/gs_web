@@ -5,7 +5,7 @@ import { PageHero } from '../../components/layout/PageHero'
 import { OrderTimeline } from '../../components/patterns/OrderTimeline'
 import { DeviceFrame } from '../../components/ui/DeviceFrame'
 import { orderRouting } from '../../content/product'
-import { OrderTrackingMockup } from '../../features/storefront/OrderTrackingMockup'
+import { Photo } from '../../components/ui/Photo'
 import { useDocumentMeta } from '../../hooks/useDocumentMeta'
 
 const [journey, supplierView, , customerView, status, refunds] = orderRouting.sections
@@ -35,7 +35,7 @@ export default function OrderRoutingPage() {
       <DetailSection {...supplierView} tone="surface" imageFirst image="wholesaler-section" />
       {/* <DetailSection {...sellerView} image="seller-section" /> */}
       <DetailSection {...customerView} tone="surface" imageFirst media={
-        <DeviceFrame kind="phone" className="mx-auto w-full max-w-xs"><OrderTrackingMockup /></DeviceFrame>
+        <DeviceFrame kind="phone" className="mx-auto w-full max-w-xs"><Photo slot="store-order-mobile" /></DeviceFrame>
       } />
       <DetailSection {...status} />
       <DetailSection {...refunds} tone="surface" image="step-1" />

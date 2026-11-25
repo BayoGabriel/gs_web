@@ -1,10 +1,8 @@
 import { DeviceFrame } from '../../../components/ui/DeviceFrame'
+import { Photo } from '../../../components/ui/Photo'
 import { Tabs } from '../../../components/ui/Tabs'
-import { WalletCard } from '../../../components/patterns/WalletCard'
-import { StoreMockup } from '../../storefront/StoreMockup'
-import { RepoMockup } from './RepoMockup'
 
-/** Tabbed product tour with real component mockups inside device frames. */
+/** Tabbed product tour — real app screens inside device frames. */
 export function ProductTour() {
   return (
     <Tabs
@@ -14,8 +12,8 @@ export function ProductTour() {
           value: 'repo',
           label: 'Repo management',
           content: (
-            <DeviceFrame url="app.gitshop.com/repos/sneakers-2026">
-              <RepoMockup />
+            <DeviceFrame url="app.gitshop.com/repos/shoes">
+              <Photo slot="app-repo-detail" />
             </DeviceFrame>
           ),
         },
@@ -24,7 +22,7 @@ export function ProductTour() {
           label: 'Storefront',
           content: (
             <DeviceFrame kind="phone" className="mx-auto max-w-sm">
-              <StoreMockup />
+              <Photo slot="store-home-mobile" />
             </DeviceFrame>
           ),
         },
@@ -32,9 +30,9 @@ export function ProductTour() {
           value: 'wallet',
           label: 'Wallet',
           content: (
-            <div className="max-w-md">
-              <WalletCard balance={48250000} pending={12000000} todayDelta={1200000} />
-            </div>
+            <DeviceFrame url="app.gitshop.com/wallet">
+              <Photo slot="app-wallet" />
+            </DeviceFrame>
           ),
         },
       ]}

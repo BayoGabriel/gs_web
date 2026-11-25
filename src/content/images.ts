@@ -62,6 +62,32 @@ for (let i = 1; i <= 12; i += 1) {
   imageSlots[id] = slot(id, '1/1', 'product', 'Product shot on light grey', 'Catalogue product photo.')
 }
 
+/** Real app UI, captured by scripts/capture-app.mjs into /images/app/.
+ *  'product' treatment keeps them unfiltered (no grayscale/contrast pass). */
+const appShot = (
+  id: string,
+  aspect: ImageSlot['aspect'],
+  brief: string,
+  alt = brief,
+): ImageSlot => ({ id, src: `/images/app/${id}.webp`, aspect, treatment: 'product', brief, alt })
+
+const APP_SHOTS: [id: string, aspect: ImageSlot['aspect'], brief: string][] = [
+  ['app-dashboard', '8/5', 'Seller dashboard: wallet, activity and attention feed'],
+  ['app-repos', '8/5', 'Repos list: catalogues a supplier publishes'],
+  ['app-repo-detail', '8/5', 'Repo detail: products tab with stock and status'],
+  ['app-stores', '8/5', 'Stores: seller storefronts forked from repos'],
+  ['app-orders', '8/5', 'Orders list: fulfilment queue with statuses'],
+  ['app-wallet', '8/5', 'Wallet: balance, actions and activity'],
+  ['app-explore', '8/5', 'Explore: public repos sellers can fork'],
+  ['app-storefront-settings', '8/5', 'Storefront settings in the seller app'],
+  ['store-home', '9/10', 'Buyer storefront home: hero and product grid'],
+  ['store-products', '9/10', 'Buyer storefront: all products page'],
+  ['store-product', '9/10', 'Buyer storefront: product detail page'],
+  ['store-home-mobile', '13/40', 'Buyer storefront on a phone'],
+  ['store-order-mobile', '13/40', 'Order tracking on a phone'],
+]
+for (const [id, aspect, brief] of APP_SHOTS) imageSlots[id] = appShot(id, aspect, brief)
+
 export function getSlot(id: string): ImageSlot {
   const found = imageSlots[id]
   if (!found) throw new Error(`Unknown image slot: ${id}`)

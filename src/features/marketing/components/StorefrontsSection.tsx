@@ -1,10 +1,9 @@
 import { Section, SectionHeading } from '../../../components/layout/Section'
 import { DeviceFrame } from '../../../components/ui/DeviceFrame'
 import { FeatureChip } from '../../../components/ui/FeatureChip'
+import { Photo } from '../../../components/ui/Photo'
 import { WaveText } from '../../../components/ui/WaveText'
 import { storefront } from '../../../content/home'
-import { OrderTrackingMockup } from '../../storefront/OrderTrackingMockup'
-import { StoreMockup } from '../../storefront/StoreMockup'
 
 export function StorefrontsSection() {
   return (
@@ -24,10 +23,10 @@ export function StorefrontsSection() {
       />
       <div className="mt-14 grid items-start gap-8 lg:grid-cols-[3fr_2fr]">
         <DeviceFrame url="amara.gitshop.co">
-          <StoreMockup />
+          <Photo slot="store-home" />
         </DeviceFrame>
         <DeviceFrame kind="phone" className="mx-auto w-full max-w-xs">
-          <OrderTrackingMockup />
+          <Photo slot="store-order-mobile" />
         </DeviceFrame>
       </div>
       <ul className="mt-12 flex flex-wrap gap-3">

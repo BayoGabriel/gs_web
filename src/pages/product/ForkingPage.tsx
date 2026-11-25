@@ -3,8 +3,9 @@ import { InlineCta } from '../../components/layout/InlineCta'
 import { PageFaq } from '../../components/layout/PageFaq'
 import { PageHero } from '../../components/layout/PageHero'
 import { Card } from '../../components/ui/Card'
-import { RepoCard } from '../../components/patterns/RepoCard'
+import { DeviceFrame } from '../../components/ui/DeviceFrame'
 import { MarkupEditor } from '../../components/patterns/MarkupEditor'
+import { Photo } from '../../components/ui/Photo'
 import { forking } from '../../content/product'
 import { useDocumentMeta } from '../../hooks/useDocumentMeta'
 
@@ -20,10 +21,7 @@ export default function ForkingPage() {
         description={forking.sub}
       />
       <DetailSection {...browse} tone="surface" media={
-        <div className="grid max-w-md gap-4 sm:grid-cols-2">
-          <RepoCard repo={{ id: 'a', title: 'Sneakers 2026', wholesaler: 'Swift Footwear', items: 24, avgWholesale: 4000000, forkCount: 12 }} />
-          <RepoCard repo={{ id: 'b', title: 'Denim staples', wholesaler: 'Kano Textiles', items: 18, avgWholesale: 2600000, forkCount: 4 }} />
-        </div>
+        <DeviceFrame url="app.gitshop.com/explore"><Photo slot="app-explore" /></DeviceFrame>
       } />
       <DetailSection {...oneStep} imageFirst image="step-2" />
       <DetailSection {...prices} tone="surface" media={

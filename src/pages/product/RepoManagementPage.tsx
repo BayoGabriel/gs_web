@@ -4,7 +4,7 @@ import { PageFaq } from '../../components/layout/PageFaq'
 import { PageHero } from '../../components/layout/PageHero'
 import { DeviceFrame } from '../../components/ui/DeviceFrame'
 import { repoManagement } from '../../content/product'
-import { RepoMockup } from '../../features/marketing/components/RepoMockup'
+import { Photo } from '../../components/ui/Photo'
 import { useDocumentMeta } from '../../hooks/useDocumentMeta'
 
 const [importSec, rulesSec, accessSec, inventorySec, changesSec, syncSec, insightsSec, teamsSec, apiSec] =
@@ -27,7 +27,7 @@ export default function RepoManagementPage() {
       <section className="bg-bg py-14 sm:py-20">
         <div className="mx-auto w-full max-w-[var(--container)] px-4 sm:px-6 lg:px-8">
           <DeviceFrame url="app.gitshop.com/repos/sneakers-2026" className="mx-auto max-w-3xl">
-            <RepoMockup />
+            <Photo slot="app-repo-detail" />
           </DeviceFrame>
           <p className="caption mt-4 text-center text-subtle">The repo detail screen — example data</p>
         </div>

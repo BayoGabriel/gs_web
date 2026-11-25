@@ -3,18 +3,12 @@ import { InlineCta } from '../../components/layout/InlineCta'
 import { PageFaq } from '../../components/layout/PageFaq'
 import { PageHero } from '../../components/layout/PageHero'
 import { Section, SectionHeading } from '../../components/layout/Section'
-import { TransactionRow, type Transaction } from '../../components/patterns/TransactionRow'
-import { WalletCard } from '../../components/patterns/WalletCard'
+import { DeviceFrame } from '../../components/ui/DeviceFrame'
+import { Photo } from '../../components/ui/Photo'
 import { walletPayments } from '../../content/product'
 import { useDocumentMeta } from '../../hooks/useDocumentMeta'
 
 const [collections, split, wallet, payouts, history, safeguards] = walletPayments.sections
-
-const exampleTx: Transaction[] = [
-  { id: 't1', type: 'collection', title: 'Collection', counterparty: 'Order #2417', reference: 'COL-8812', timestamp: 'Today', status: 'completed', amount: 6500000 },
-  { id: 't2', type: 'fee', title: 'Platform fee', counterparty: 'Order #2417', reference: 'FEE-8812', timestamp: 'Today', status: 'completed', amount: -32500 },
-  { id: 't3', type: 'payout', title: 'Payout', counterparty: 'Bank account', reference: 'PO-1139', timestamp: 'Yesterday', status: 'pending', amount: -18500000 },
-]
 
 export default function WalletPage() {
   useDocumentMeta('Wallet and payments', 'Collections, automatic splits and payouts built into every sale.')
@@ -28,13 +22,9 @@ export default function WalletPage() {
       <Section>
         <div className="grid items-start gap-10 lg:grid-cols-2">
           <SectionHeading eyebrow={wallet.title} title="Your balance, in the open." description={wallet.body} />
-          <div>
-            <WalletCard balance={48250000} pending={12000000} todayDelta={1200000} />
-            <ul className="mt-6 rounded-xl border border-border bg-raised px-4" aria-label="Example transactions">
-              {exampleTx.map((tx) => <TransactionRow key={tx.id} tx={tx} />)}
-            </ul>
-            <p className="caption mt-3 text-subtle">Example data</p>
-          </div>
+          <DeviceFrame url="app.gitshop.com/wallet">
+            <Photo slot="app-wallet" />
+          </DeviceFrame>
         </div>
       </Section>
       <DetailSection {...collections} tone="surface" image="step-4" />

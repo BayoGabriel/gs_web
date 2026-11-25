@@ -23,3 +23,6 @@ dist-ssg
 *.njsproj
 *.sln
 *.sw?
+
+# Local capture/debug artifacts
+tmp/
