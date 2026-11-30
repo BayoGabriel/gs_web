@@ -21,15 +21,18 @@ export function StorefrontsSection() {
         }
         description={storefront.body}
       />
-      <div className="mt-14 grid items-start gap-8 lg:grid-cols-[3fr_2fr]">
-        <DeviceFrame url="amara.gitshop.co">
+      <div className="relative mt-14">
+        <DeviceFrame url="amara.gitshop.co" className="lg:w-[78%]">
           <Photo slot="store-home" />
         </DeviceFrame>
-        <DeviceFrame kind="phone" className="mx-auto w-full max-w-xs">
+        <DeviceFrame
+          kind="phone"
+          className="mx-auto mt-6 w-full max-w-[220px] shadow-[var(--shadow-overlay)] lg:absolute lg:-right-4 lg:bottom-[-2.5rem] lg:mt-0 lg:w-56"
+        >
           <Photo slot="store-order-mobile" />
         </DeviceFrame>
       </div>
-      <ul className="mt-12 flex flex-wrap gap-3">
+      <ul className="mt-12 flex flex-wrap gap-3 lg:mt-20">
         {storefront.chips.map((chip) => (
           <li key={chip.label}>
             <FeatureChip label={chip.label} soon={chip.soon} />

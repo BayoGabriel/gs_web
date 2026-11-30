@@ -31,6 +31,7 @@ export function StatNumber({ value, label }: { value: number; label: string }) {
 
   return (
     <div>
+      <span aria-hidden="true" className="mb-4 block h-1 w-8 rounded-full bg-accent" />
       <p ref={ref} className="font-display text-5xl font-bold tabular-nums sm:text-6xl">
         {shown.toLocaleString()}
       </p>

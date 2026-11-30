@@ -1,48 +1,57 @@
 /* GitShop design tokens — source of truth. Mirrors docs/design-tokens.md.
-   Monochrome only: black, white, neutral grey ramp, red for errors. */
+   Warm neutral palette: cream, taupe, camel accent, espresso near-black.
+   Logo stays black & white — colour comes from the warm ramp + camel accent. */
 
 :root {
-  /* Primitives */
+  /* Primitives — warm ramp between cream (#F4F3F1) and espresso (#34251F) */
   --gs-black: #000000;
   --gs-white: #ffffff;
-  --gs-gray-50: #f4f4f4;
-  --gs-gray-100: #eaeaea;
-  --gs-gray-200: #e3e3e3;
-  --gs-gray-300: #cfcfcf;
-  --gs-gray-400: #a6a6a6;
-  --gs-gray-500: #8a8a8a;
-  --gs-gray-550: #6b6b6b;
-  --gs-gray-600: #666666;
-  --gs-gray-700: #595959;
-  --gs-gray-800: #333333;
-  --gs-gray-850: #2b2b2b;
-  --gs-gray-900: #1a1a1a;
-  --gs-gray-950: #0f0f0f;
+  --gs-cream: #f4f3f1;
+  --gs-camel: #ae9164;
+  --gs-camel-strong: #96794f;
+  --gs-espresso: #34251f;
+  --gs-gray-50: #f4f3f1;
+  --gs-gray-100: #eae6e1;
+  --gs-gray-200: #ded8d1;
+  --gs-gray-300: #c7beb4;
+  --gs-gray-400: #a89e94;
+  --gs-gray-500: #948c88;
+  --gs-gray-550: #6f655d;
+  --gs-gray-600: #5f554d;
+  --gs-gray-700: #4e453e;
+  --gs-gray-800: #34251f;
+  --gs-gray-850: #2b201a;
+  --gs-gray-900: #241811;
+  --gs-gray-950: #191009;
   --gs-red-600: #b3261e;
   --gs-red-400: #ff6b60;
 
   /* Semantic (light) */
   --bg: var(--gs-white);
-  --surface: var(--gs-gray-50);
+  --surface: var(--gs-cream);
   --surface-raised: var(--gs-white);
   --border: var(--gs-gray-200);
   --border-strong: var(--gs-gray-500);
-  --text: var(--gs-black);
+  --text: var(--gs-espresso);
   --text-muted: var(--gs-gray-700);
   --text-subtle: var(--gs-gray-600);
   --text-disabled: var(--gs-gray-400);
-  --primary: var(--gs-black);
-  --on-primary: var(--gs-white);
-  --primary-hover: var(--gs-gray-800);
-  --primary-active: var(--gs-gray-900);
+  --primary: var(--gs-espresso);
+  --on-primary: var(--gs-cream);
+  --primary-hover: var(--gs-gray-900);
+  --primary-active: var(--gs-gray-950);
+  --accent: var(--gs-camel);
+  --accent-strong: var(--gs-camel-strong);
+  --on-accent: var(--gs-espresso);
+  --accent-soft: rgb(174 145 100 / 0.14);
   --danger: var(--gs-red-600);
   --on-danger: var(--gs-white);
   --hover-surface: var(--gs-gray-50);
   --pressed-surface: var(--gs-gray-100);
   --disabled-surface: var(--gs-gray-50);
-  --inverse-bg: var(--gs-black);
+  --inverse-bg: var(--gs-espresso);
   --focus-inner: var(--bg);
-  --focus-outer: var(--text);
+  --focus-outer: var(--accent);
   --scrim: rgb(0 0 0 / 0.5);
   --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.14);
 
@@ -92,25 +101,37 @@
 }
 
 [data-theme='dark'] {
-  --bg: var(--gs-black);
-  --surface: var(--gs-gray-950);
-  --surface-raised: var(--gs-gray-900);
-  --border: var(--gs-gray-850);
+  /* Dark theme: near-black with a subtle warm tint, brighter camel so the
+     accent stays legible and doesn't turn muddy. */
+  --gs-dark-bg: #16110d;
+  --gs-dark-surface: #1e1712;
+  --gs-dark-raised: #271d15;
+  --gs-dark-border: #33271c;
+  --gs-camel-light: #c9a876;
+  --gs-camel-lighter: #dec193;
+  --bg: var(--gs-dark-bg);
+  --surface: var(--gs-dark-surface);
+  --surface-raised: var(--gs-dark-raised);
+  --border: var(--gs-dark-border);
   --border-strong: var(--gs-gray-550);
-  --text: var(--gs-white);
+  --text: var(--gs-cream);
   --text-muted: var(--gs-gray-400);
   --text-subtle: var(--gs-gray-500);
   --text-disabled: var(--gs-gray-550);
-  --primary: var(--gs-white);
-  --on-primary: var(--gs-black);
+  --primary: var(--gs-cream);
+  --on-primary: var(--gs-espresso);
   --primary-hover: var(--gs-gray-200);
   --primary-active: var(--gs-gray-300);
+  --accent: var(--gs-camel-light);
+  --accent-strong: var(--gs-camel-lighter);
+  --on-accent: var(--gs-espresso);
+  --accent-soft: rgb(201 168 118 / 0.16);
   --danger: var(--gs-red-400);
   --on-danger: var(--gs-black);
-  --hover-surface: var(--gs-gray-900);
-  --pressed-surface: var(--gs-gray-850);
-  --disabled-surface: var(--gs-gray-900);
-  --inverse-bg: var(--gs-white);
+  --hover-surface: var(--gs-dark-surface);
+  --pressed-surface: var(--gs-dark-raised);
+  --disabled-surface: var(--gs-dark-surface);
+  --inverse-bg: var(--gs-cream);
   --shadow-overlay: none;
   --scrim: rgb(0 0 0 / 0.6);
 }

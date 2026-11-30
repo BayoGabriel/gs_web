@@ -1,5 +1,5 @@
 import { CalculatorSection } from '../features/marketing/components/CalculatorSection'
-import { CategoryMarquee } from '../features/marketing/components/CategoryMarquee'
+// import { CategoryMarquee } from '../features/marketing/components/CategoryMarquee'
 import { ClosingCta } from '../features/marketing/components/ClosingCta'
 import { ComparisonSection } from '../features/marketing/components/ComparisonSection'
 import { FaqSection } from '../features/marketing/components/FaqSection'
@@ -25,7 +25,7 @@ export default function HomePage() {
     <>
       <StructuredData />
       <HeroSection />
-      <CategoryMarquee />
+      {/* <CategoryMarquee /> */}
       <OldWaySection />
       <RepoSpotlight />
       <HowItWorks />

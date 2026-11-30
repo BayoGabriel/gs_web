@@ -22,7 +22,7 @@ export function Accordion({ items, ariaLabel }: AccordionProps) {
             <AccordionPrimitive.Trigger className="group flex flex-1 items-center justify-between gap-4 py-5 text-left text-base font-semibold text-text hover:text-muted">
               {item.title}
               <ChevronDown
-                className="h-5 w-5 shrink-0 text-muted transition-transform duration-base ease-standard group-data-[state=open]:rotate-180"
+                className="h-5 w-5 shrink-0 text-muted transition-[transform,color] duration-base ease-standard group-data-[state=open]:rotate-180 group-data-[state=open]:text-accent"
                 aria-hidden="true"
               />
             </AccordionPrimitive.Trigger>

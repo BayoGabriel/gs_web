@@ -25,7 +25,7 @@ export default function UseCasesPage() {
               <ul className="mt-6 space-y-3">
                 {item.benefits.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-3 text-sm">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
                     {benefit}
                   </li>
                 ))}

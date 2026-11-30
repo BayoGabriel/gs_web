@@ -12,7 +12,7 @@ export const buttonVariantStyles: Record<ButtonVariant, string> = {
     'bg-transparent text-text hover:bg-hover-surface active:bg-pressed-surface disabled:text-disabled',
   danger:
     'bg-bg text-danger border border-danger hover:bg-hover-surface disabled:text-disabled disabled:border-border',
-  link: 'bg-transparent text-text underline underline-offset-4 hover:text-muted h-auto px-0',
+  link: 'bg-transparent text-accent underline underline-offset-4 hover:text-accent-strong h-auto px-0',
 }
 
 export const buttonSizeStyles: Record<ButtonSize, string> = {

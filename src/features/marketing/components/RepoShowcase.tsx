@@ -54,7 +54,7 @@ export function RepoShowcase() {
             <span
               aria-hidden="true"
               className={cn(
-                'absolute inset-x-3 bottom-0 h-0.5 origin-left bg-text transition-transform duration-slow ease-standard',
+                'absolute inset-x-3 bottom-0 h-0.5 origin-left bg-accent transition-transform duration-slow ease-standard',
                 scene === i ? 'scale-x-100' : 'scale-x-0',
               )}
             />
@@ -130,7 +130,7 @@ export function RepoShowcase() {
               className={cn('flex items-center gap-3 px-5 py-3.5', scene === 2 && 'rs-line')}
               style={{ animationDelay: `${i * 150}ms` }}
             >
-              <span className="block h-1.5 w-1.5 shrink-0 rounded-full bg-text" aria-hidden="true" />
+              <span className="block h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
               <p className="min-w-0 flex-1 truncate font-mono text-xs">{row.text}</p>
               <p className="caption shrink-0 text-subtle">{row.when}</p>
             </li>

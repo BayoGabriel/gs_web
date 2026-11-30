@@ -60,7 +60,7 @@ export default function PricingPage() {
         <ul className="mt-10 grid gap-3 sm:grid-cols-2">
           {pricing.included.map((item) => (
             <li key={item} className="flex items-start gap-3 text-sm">
-              <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
               {item}
             </li>
           ))}

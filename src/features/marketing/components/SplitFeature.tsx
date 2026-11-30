@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check, PackageCheck, Wallet } from 'lucide-react'
 import { Link } from 'react-router'
 import { Section } from '../../../components/layout/Section'
 import { Photo } from '../../../components/ui/Photo'
@@ -30,7 +30,7 @@ function Audience({ data, cta, inverted, imageFirst }: AudienceBlock) {
       <ul className="mt-8 space-y-3">
         {data.bullets.map((point) => (
           <li key={point} className="flex items-start gap-3 text-sm">
-            <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
             {point}
           </li>
         ))}
@@ -47,9 +47,29 @@ function Audience({ data, cta, inverted, imageFirst }: AudienceBlock) {
       </Link>
     </div>
   )
+  const CardIcon = inverted ? Wallet : PackageCheck
   const image = (
-    <div className={cn('stack stack-alive mx-auto max-w-sm', inverted && 'stack-inverted')}>
-      <Photo slot={data.image} />
+    <div className="relative mx-auto w-full max-w-sm">
+      <div
+        className={cn(
+          'rounded-xl border p-3',
+          inverted ? 'border-on-primary/20 bg-on-primary/10' : 'border-border bg-surface',
+        )}
+      >
+        <Photo slot={data.image} />
+      </div>
+      <div
+        aria-hidden="true"
+        className={cn(
+          'absolute -bottom-4 flex items-center gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs font-semibold shadow-[var(--shadow-overlay)]',
+          inverted ? 'left-6 border-on-primary/20 bg-primary text-on-primary' : 'right-6 border-border bg-raised',
+        )}
+      >
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-accent-soft text-accent">
+          <CardIcon className="h-3.5 w-3.5" />
+        </span>
+        {data.card}
+      </div>
     </div>
   )
   return (

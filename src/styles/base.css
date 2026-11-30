@@ -30,6 +30,11 @@ body {
     0 0 0 4px var(--focus-outer);
 }
 
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
 img,
 svg,
 video {
@@ -113,7 +118,7 @@ html.js .wr-in .wr-word {
   right: 0;
   bottom: -0.04em;
   height: max(2px, 0.045em);
-  background: currentColor;
+  background: var(--accent);
   transform-origin: left;
   transition: transform var(--dur-slower) var(--ease-decelerate) var(--wr-line-delay, 600ms);
 }

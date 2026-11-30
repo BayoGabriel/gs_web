@@ -106,9 +106,21 @@
     transform: translateX(-50%);
   }
 }
+@keyframes marquee-scroll-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track {
     animation: marquee-scroll 30s linear infinite;
+  }
+  .marquee-track-rev {
+    animation-name: marquee-scroll-rev;
+    animation-duration: 36s;
   }
 }
 @media (prefers-reduced-motion: reduce) {

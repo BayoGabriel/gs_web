@@ -1,4 +1,5 @@
 export const hero = {
+  eyebrow: 'Wholesale distribution, rethought',
   headlineBold: 'Distribution',
   headlineLight: 'made easy.',
   sub: 'Publish a catalogue once. Let anyone sell it from their own store. GitShop runs the orders, the payments and the payouts.',
@@ -57,10 +58,10 @@ export const howItWorks = {
   headlineBold: 'From warehouse to customer',
   headlineLight: 'in four steps.',
   steps: [
-    { id: 'publish', index: '01', title: 'Publish a repo', body: "A wholesaler or brand uploads products and sets the rules. It's one catalogue, public or private.", image: 'step-1' },
-    { id: 'fork', index: '02', title: 'Sellers fork it', body: 'Forking gives a seller their own copy for their own store, with their own prices. Fork as many repos as you like.', image: 'step-2' },
-    { id: 'live', index: '03', title: 'The store goes live', body: 'Share your store link. Customers browse, pay and track their orders, all under your name.', image: 'step-3' },
-    { id: 'fulfil', index: '04', title: 'Orders fulfil themselves', body: 'GitShop collects the payment, sends the order to the supplier and pays everyone automatically.', image: 'step-4' },
+    { id: 'publish', index: '01', title: 'Publish a repo', body: "A wholesaler or brand uploads products and sets the rules. It's one catalogue, public or private.", image: 'step-1', shot: 'app-repo-detail', url: 'app.gitshop.co/repos' },
+    { id: 'fork', index: '02', title: 'Sellers fork it', body: 'Forking gives a seller their own copy for their own store, with their own prices. Fork as many repos as you like.', image: 'step-2', shot: 'app-explore', url: 'app.gitshop.co/explore' },
+    { id: 'live', index: '03', title: 'The store goes live', body: 'Share your store link. Customers browse, pay and track their orders, all under your name.', image: 'step-3', shot: 'store-home', url: 'amara.gitshop.co' },
+    { id: 'fulfil', index: '04', title: 'Orders fulfil themselves', body: 'GitShop collects the payment, sends the order to the supplier and pays everyone automatically.', image: 'step-4', shot: 'app-orders', url: 'app.gitshop.co/orders' },
   ],
 }
 
@@ -76,6 +77,7 @@ export const forSellers = {
     'Your earnings land in your wallet on every sale',
   ],
   image: 'seller-section',
+  card: 'Earnings land in your wallet',
 }
 
 export const forWholesalers = {
@@ -90,6 +92,7 @@ export const forWholesalers = {
     'Get paid automatically on every order',
   ],
   image: 'wholesaler-section',
+  card: 'Paid order → routed to you',
 }
 
 export const storefront = {

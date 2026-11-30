@@ -12,7 +12,8 @@ export function ClosingCta() {
   return (
     <Section tone="inverted">
       <div className="max-w-3xl">
-        <h2 className="display-lg">
+        <p className="overline text-accent">Get started</p>
+        <h2 className="display-lg mt-4">
           <strong>
             <WordReveal text={closingCta.headlineBold} />
           </strong>{' '}
@@ -36,6 +37,9 @@ export function ClosingCta() {
             {secondaryCta.label}
           </Link>
         </div>
+        <p className="caption mt-8 text-on-primary/60">
+          No stock to hold · Free to start · Your store, your name
+        </p>
       </div>
     </Section>
   )

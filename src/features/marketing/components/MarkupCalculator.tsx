@@ -26,9 +26,12 @@ export function MarkupCalculator() {
     { label: 'Supplier receives', value: formatMoney(split.supplier, CURRENCY) },
     { label: 'Your margin', value: `+ ${formatMoney(split.margin, CURRENCY)}` },
     { label: 'Platform fee (illustrative)', value: `− ${formatMoney(split.fee, CURRENCY)}` },
-    { label: 'You earn', value: formatMoney(split.earned, CURRENCY) },
+    { label: 'You earn', value: formatMoney(split.earned, CURRENCY), earned: true },
     { label: 'Customer pays', value: formatMoney(split.total, CURRENCY), strong: true },
   ]
+
+  const marginPct =
+    split.total > 0 ? Math.max(4, Math.round((split.margin / split.total) * 100)) : 0
 
   return (
     <div className="rounded-xl border border-border bg-raised p-6 sm:p-8">
@@ -79,12 +82,22 @@ export function MarkupCalculator() {
             <dt className={row.strong ? 'font-semibold text-text' : 'text-muted'}>
               {row.label}
             </dt>
-            <dd className={cn('tabular-nums', row.strong && 'amount text-base')}>
+            <dd className={cn('tabular-nums', row.strong && 'amount text-base', row.earned && 'font-semibold text-accent')}>
               {row.value}
             </dd>
           </div>
         ))}
       </dl>
+      <div aria-hidden="true" className="mt-5">
+        <div className="flex h-2.5 overflow-hidden rounded-full">
+          <span className="bg-primary transition-[width] duration-slow" style={{ width: `${100 - marginPct}%` }} />
+          <span className="bg-accent transition-[width] duration-slow" style={{ width: `${marginPct}%` }} />
+        </div>
+        <div className="caption mt-2 flex justify-between text-subtle">
+          <span>Supplier share</span>
+          <span className="text-accent">Your share</span>
+        </div>
+      </div>
       <p className="caption mt-4 text-subtle" data-placeholder>
         Illustrative example. Final fees are shown before you commit and at checkout.
       </p>

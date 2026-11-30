@@ -17,6 +17,10 @@
   --color-on-primary: var(--on-primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-active: var(--primary-active);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
   --color-danger: var(--danger);
   --color-on-danger: var(--on-danger);
   --color-hover-surface: var(--hover-surface);

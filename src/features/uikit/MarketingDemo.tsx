@@ -16,7 +16,7 @@ export function MarketingDemo() {
     <>
       <KitBlock id="photos" title="Photo and photo stack">
         <div className="grid max-w-4xl gap-8 sm:grid-cols-2">
-          <PhotoStack slots={['hero-photo-1', 'hero-photo-2', 'hero-photo-3']} />
+          <PhotoStack slots={['hero_stack_01', 'hero_stack_02', 'hero_stack_03']} />
           <Photo slot="about-wide" />
         </div>
       </KitBlock>
