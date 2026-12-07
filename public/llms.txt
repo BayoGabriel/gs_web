@@ -36,7 +36,13 @@
 - /pricing — Pricing overview
 - /security — Security and payments posture
 - /blog — Articles
-- /guides — Guides
+- /guides — Guides index
+- /guides/getting-started-as-a-supplier — Create a repo, add items, let sellers fork it
+- /guides/forking-and-pricing — Fork a public repo, set a markup, publish a store
+- /guides/orders-and-fulfilment — Accept, ship and deliver orders; what sellers see
+- /guides/wallet-and-payouts — Balances, bank accounts, payout timing and fees
+- /guides/verification-kyc — Verification stages, document tips and review times
+- /guides/organizations-and-roles — Share repos with a team; owner, admin, member
 - /docs — Documentation
 - /help — Help centre
 - /about — About GitShop

@@ -43,6 +43,37 @@ function applyMeta(html, meta) {
   return out.replace('</head>', `    ${extra}\n  </head>`)
 }
 
+const lastmod = new Date().toISOString().slice(0, 10)
+
+/** Crawler metadata per route — exact matches first, then prefixes, then a default. */
+const SITEMAP_META = [
+  ['/', { priority: '1.0', changefreq: 'weekly' }],
+  ['/product', { priority: '0.9', changefreq: 'monthly' }],
+  ['/sellers', { priority: '0.8', changefreq: 'monthly' }],
+  ['/wholesalers', { priority: '0.8', changefreq: 'monthly' }],
+  ['/pricing', { priority: '0.8', changefreq: 'monthly' }],
+  ['/blog', { priority: '0.6', changefreq: 'weekly' }],
+  ['/guides', { priority: '0.6', changefreq: 'monthly' }],
+  ['/docs', { priority: '0.6', changefreq: 'monthly' }],
+  ['/help', { priority: '0.6', changefreq: 'monthly' }],
+  ['/resellers', { priority: '0.3', changefreq: 'yearly' }],
+  ['/about', { priority: '0.5', changefreq: 'yearly' }],
+  ['/contact', { priority: '0.5', changefreq: 'yearly' }],
+  ['/signup', { priority: '0.7', changefreq: 'yearly' }],
+  ['/privacy', { priority: '0.2', changefreq: 'yearly' }],
+  ['/terms', { priority: '0.2', changefreq: 'yearly' }],
+  ['/accessibility', { priority: '0.2', changefreq: 'yearly' }],
+]
+const SITEMAP_EXCLUDE = new Set(['/signin', '/ui-kit'])
+
+function sitemapMeta(path) {
+  const exact = SITEMAP_META.find(([p]) => p === path)
+  if (exact) return exact[1]
+  if (path.startsWith('/product/')) return { priority: '0.8', changefreq: 'monthly' }
+  if (path.startsWith('/guides/')) return { priority: '0.6', changefreq: 'monthly' }
+  return { priority: '0.7', changefreq: 'monthly' }
+}
+
 for (const path of paths) {
   if (path === '/resellers') {
     // Static redirect — crawlers and no-JS browsers land on /sellers.
@@ -64,3 +95,15 @@ for (const path of paths) {
   await writeFile(file, out)
   console.log(`prerendered ${path} (${status}, ${(appHtml.length / 1024).toFixed(1)} KB)`)
 }
+
+// Sitemap is generated, not hand-maintained — every prerendered route is a
+// real page, so crawlers (and AI assistants) discover the whole site.
+const urls = paths
+  .filter((p) => !SITEMAP_EXCLUDE.has(p))
+  .map((p) => {
+    const { priority, changefreq } = sitemapMeta(p)
+    return `  <url><loc>https://gitshop.co${p}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`
+  })
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+await writeFile(join(dist, 'sitemap.xml'), sitemap)
+console.log(`sitemap.xml — ${urls.length} URL(s)`)
