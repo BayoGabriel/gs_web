@@ -1,0 +1,13 @@
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMzIyOTI1NTYtYWRhMi00ODJjLTk0NjYtZjIxMDZkZmY2MzcxIiwiYXV0aF92ZXJzaW9uIjoyMywiZXhwIjoxNzk3MDAxOTE3fQ.ZykWATJ3GtBmUQEYxsmCrJxVrcHp4mGhEG5BSihoo6I",
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMjI5MjU1Ni1hZGEyLTQ4MmMtOTQ2Ni1mMjEwNmRmZjYzNzEiLCJleHAiOjE3OTcwMDE2NTN9.BBtGb0OdhiDvcEWpySUPIJ101eiJJKtTYrD4pCiPMM8",
+  "user": {
+    "id": "32292556-ada2-482c-9466-f2106dff6371",
+    "username": "Gabriel Bayode",
+    "nationality": "Nigerian",
+    "email": "jeebaylee@gmail.com",
+    "phone_number": "",
+    "country_iso": "nga",
+    "country_name": "nigeria"
+  }
+}

@@ -2,8 +2,9 @@ import { FileUp, History, KeyRound, Layers, RefreshCw, ShieldCheck, TrendingUp, 
 import { Link } from 'react-router'
 import { Section, SectionHeading } from '../../../components/layout/Section'
 import { BentoGrid, BentoTile } from '../../../components/ui/BentoGrid'
+import { DeviceFrame } from '../../../components/ui/DeviceFrame'
+import { Photo } from '../../../components/ui/Photo'
 import { repoSpotlight } from '../../../content/home'
-import { RepoShowcase } from './RepoShowcase'
 
 const tileIcons: Record<string, LucideIcon> = {
   import: FileUp,
@@ -34,7 +35,9 @@ export function RepoSpotlight() {
       <BentoGrid className="mt-14">
         <BentoTile title={lead.title} body={lead.body} soon={lead.soon} icon={tileIcons[lead.id]} span={2} />
         <div className="stack stack-alive sm:col-span-2 lg:row-span-3">
-          <RepoShowcase />
+          <DeviceFrame url="app.gitshop.co/repos" className="h-full">
+            <Photo slot="app-repo-detail" className="h-full w-full object-cover object-top" />
+          </DeviceFrame>
         </div>
         {rest.map((tile) => (
           <BentoTile key={tile.id} title={tile.title} body={tile.body} soon={tile.soon} icon={tileIcons[tile.id]} />

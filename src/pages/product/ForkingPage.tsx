@@ -21,7 +21,7 @@ export default function ForkingPage() {
         description={forking.sub}
       />
       <DetailSection {...browse} tone="surface" media={
-        <DeviceFrame url="app.gitshop.com/explore"><Photo slot="app-explore" /></DeviceFrame>
+        <DeviceFrame url="app.gitshop.co/storefront"><Photo slot="app-storefront-settings" /></DeviceFrame>
       } />
       <DetailSection {...oneStep} imageFirst image="step-2" />
       <DetailSection {...prices} tone="surface" media={

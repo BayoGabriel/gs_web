@@ -12,7 +12,7 @@ export function ProductTour() {
           value: 'repo',
           label: 'Repo management',
           content: (
-            <DeviceFrame url="app.gitshop.com/repos/shoes">
+            <DeviceFrame url="app.gitshop.co/repos/shoes">
               <Photo slot="app-repo-detail" />
             </DeviceFrame>
           ),
@@ -30,8 +30,17 @@ export function ProductTour() {
           value: 'wallet',
           label: 'Wallet',
           content: (
-            <DeviceFrame url="app.gitshop.com/wallet">
+            <DeviceFrame url="app.gitshop.co/wallet">
               <Photo slot="app-wallet" />
+            </DeviceFrame>
+          ),
+        },
+        {
+          value: 'mobile',
+          label: 'Mobile app',
+          content: (
+            <DeviceFrame kind="phone" className="mx-auto max-w-sm">
+              <Photo slot="mobile-home" />
             </DeviceFrame>
           ),
         },

@@ -7,7 +7,6 @@ import { HeroSection } from '../features/marketing/components/HeroSection'
 import { HowItWorks } from '../features/marketing/components/HowItWorks'
 import { OldWaySection } from '../features/marketing/components/OldWaySection'
 import { PaymentsSection } from '../features/marketing/components/PaymentsSection'
-import { ProofSection } from '../features/marketing/components/ProofSection'
 import { RepoSpotlight } from '../features/marketing/components/RepoSpotlight'
 import { SplitFeature } from '../features/marketing/components/SplitFeature'
 import { StorefrontsSection } from '../features/marketing/components/StorefrontsSection'
@@ -34,7 +33,6 @@ export default function HomePage() {
       <PaymentsSection />
       <UseCasesSection />
       <CalculatorSection />
-      <ProofSection />
       <ComparisonSection />
       <TrustSection />
       <FaqSection />

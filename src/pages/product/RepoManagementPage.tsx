@@ -26,7 +26,7 @@ export default function RepoManagementPage() {
       />
       <section className="bg-bg py-14 sm:py-20">
         <div className="mx-auto w-full max-w-[var(--container)] px-4 sm:px-6 lg:px-8">
-          <DeviceFrame url="app.gitshop.com/repos/sneakers-2026" className="mx-auto max-w-3xl">
+          <DeviceFrame url="app.gitshop.co/repos/sneakers-2026" className="mx-auto max-w-3xl">
             <Photo slot="app-repo-detail" />
           </DeviceFrame>
           <p className="caption mt-4 text-center text-subtle">The repo detail screen — example data</p>

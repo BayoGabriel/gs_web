@@ -22,7 +22,7 @@ export function StorefrontsSection() {
         description={storefront.body}
       />
       <div className="relative mt-14">
-        <DeviceFrame url="amara.gitshop.co" className="lg:w-[78%]">
+        <DeviceFrame url="store.gitshop.co/amara" className="lg:w-[78%]">
           <Photo slot="store-home" />
         </DeviceFrame>
         <DeviceFrame

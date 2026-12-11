@@ -20,7 +20,7 @@ export default function StorefrontsPage() {
       />
       <section className="bg-bg pb-14 sm:pb-20">
         <div className="mx-auto grid w-full max-w-[var(--container)] items-start gap-8 px-4 sm:px-6 lg:grid-cols-[3fr_2fr] lg:px-8">
-          <DeviceFrame url="amara.gitshop.co"><Photo slot="store-home" /></DeviceFrame>
+          <DeviceFrame url="store.gitshop.co/amara"><Photo slot="store-home" /></DeviceFrame>
           <DeviceFrame kind="phone" className="mx-auto w-full max-w-xs"><Photo slot="store-order-mobile" /></DeviceFrame>
         </div>
       </section>

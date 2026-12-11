@@ -4,6 +4,8 @@ export type ImageSlot = {
   id: string
   /** Served from /images/<id>.webp — overwrite that file to replace. */
   src: string
+  /** Optional light-theme variant — rendered when the site theme is light. */
+  light?: string
   alt: string
   aspect: `${number}/${number}`
   treatment: ImageTreatment
@@ -72,7 +74,15 @@ const appShot = (
   aspect: ImageSlot['aspect'],
   brief: string,
   alt = brief,
-): ImageSlot => ({ id, src: `/images/app/${id}.webp`, aspect, treatment: 'product', brief, alt })
+): ImageSlot => ({
+  id,
+  src: `/images/app/${id}.webp`,
+  light: `/images/app/${id}-light.webp`,
+  aspect,
+  treatment: 'product',
+  brief,
+  alt,
+})
 
 const APP_SHOTS: [id: string, aspect: ImageSlot['aspect'], brief: string][] = [
   ['app-dashboard', '8/5', 'Seller dashboard: wallet, activity and attention feed'],
@@ -88,6 +98,13 @@ const APP_SHOTS: [id: string, aspect: ImageSlot['aspect'], brief: string][] = [
   ['store-product', '9/10', 'Buyer storefront: product detail page'],
   ['store-home-mobile', '13/40', 'Buyer storefront on a phone'],
   ['store-order-mobile', '13/40', 'Order tracking on a phone'],
+  ['mobile-home', '195/422', 'Mobile app home: dashboard on a phone'],
+  ['mobile-repos', '195/422', 'Mobile app repos list on a phone'],
+  ['mobile-repo-detail', '195/422', 'Mobile app repo detail on a phone'],
+  ['mobile-orders', '195/422', 'Mobile app orders on a phone'],
+  ['mobile-wallet', '195/422', 'Mobile app wallet on a phone'],
+  ['mobile-inbox', '195/422', 'Mobile app inbox on a phone'],
+  ['mobile-profile', '195/422', 'Mobile app profile on a phone'],
 ]
 for (const [id, aspect, brief] of APP_SHOTS) imageSlots[id] = appShot(id, aspect, brief)
 

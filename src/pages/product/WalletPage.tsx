@@ -22,7 +22,7 @@ export default function WalletPage() {
       <Section>
         <div className="grid items-start gap-10 lg:grid-cols-2">
           <SectionHeading eyebrow={wallet.title} title="Your balance, in the open." description={wallet.body} />
-          <DeviceFrame url="app.gitshop.com/wallet">
+          <DeviceFrame url="app.gitshop.co/wallet">
             <Photo slot="app-wallet" />
           </DeviceFrame>
         </div>

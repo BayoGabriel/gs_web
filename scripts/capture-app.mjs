@@ -10,7 +10,7 @@
  * (demo@example.com / Password123! + OTP 123456 — needs a mock-mode server).
  * THEME=dark|light (default dark).
  */
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import sharp from 'sharp'
@@ -19,12 +19,15 @@ const APP = process.env.APP_URL ?? 'http://localhost:5174'
 const TOKEN = process.env.ACCESS_TOKEN ?? null
 const THEME = process.env.THEME ?? 'dark'
 const DARK = THEME !== 'light'
+/** Output suffix — the light pass writes `<name>-light.webp`. */
+const SUFFIX = process.env.SUFFIX ?? ''
 const OUT = fileURLToPath(new URL('../public/images/app/', import.meta.url))
 const DESKTOP = { width: 1440, height: 900 }
 const PHONE = { width: 390, height: 844 }
 
 /** Full-viewport shot → webp. `full` captures the whole scroll height. */
 async function shot(page, name, { full = false, quality = 84 } = {}) {
+  name += SUFFIX
   const png = await page.screenshot({ fullPage: full, type: 'png' })
   const img = sharp(png)
   const meta = await img.metadata()
@@ -65,10 +68,12 @@ async function waitForContent(page, sel = 'main') {
         const el = document.querySelector(s)
         if (!el) return false
         if (el.querySelector('[aria-busy="true"]')) return false
+        // Skeletons use motion-safe:animate-pulse — wait for real content.
+        if (el.querySelector('.animate-pulse')) return false
         return (el.innerText ?? '').trim().length > 20
       },
       sel,
-      { timeout: 15000 },
+      { timeout: 35000 },
     )
   } catch {
     /* page may legitimately be sparse — shoot anyway */
@@ -107,16 +112,64 @@ async function main() {
   const page = await ctx.newPage()
 
   if (TOKEN) {
-    // Answer session restore + rotation with the real token.
-    await page.route('**/auth/refresh-token', (route) => {
-      void route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({
-          message: 'access token refreshed successfully',
-          data: { access_token: TOKEN, refresh_token: 'capture-refresh' },
-        }),
-      })
+    // Answer session restore + rotation with a REAL token: decode the JWT,
+    // and when it is stale do a genuine /auth/refresh-token rotation against
+    // the backend (persisting the rotated pair so the watcher stays valid).
+    const sessionFile = fileURLToPath(new URL('.capture-session.json', import.meta.url))
+    const fpFile = fileURLToPath(new URL('.capture-fp', import.meta.url))
+    const API = process.env.API_URL ?? 'https://backend.gitshop.co/api/v1'
+    let fp = 'capture-device'
+    try { fp = (await readFile(fpFile, 'utf8')).trim() } catch { /* default */ }
+    let rotating = null
+    const liveToken = async () => {
+      const s = JSON.parse(await readFile(sessionFile, 'utf8'))
+      try {
+        const exp = JSON.parse(atob(s.accessToken.split('.')[1])).exp * 1000
+        if (Date.now() < exp - 60_000) return s.accessToken
+      } catch { /* undecodable — fall through to refresh */ }
+      rotating ??= (async () => {
+        let rt = s.refreshToken
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const r = await fetch(`${API}/auth/refresh-token`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-device-fingerprint': fp },
+            body: JSON.stringify({ refresh_token: rt }),
+          })
+          const j = await r.json().catch(() => ({}))
+          if (r.ok) {
+            const cur = JSON.parse(await readFile(sessionFile, 'utf8'))
+            cur.accessToken = j.data.access_token
+            if (j.data.refresh_token) cur.refreshToken = j.data.refresh_token
+            await writeFile(sessionFile, JSON.stringify(cur, null, 2))
+            return cur.accessToken
+          }
+          // The keep-alive watcher may have rotated between our read and
+          // this POST — re-read the file and retry once with the new pair.
+          const cur = JSON.parse(await readFile(sessionFile, 'utf8')).catch(() => null)
+          if (attempt === 0 && cur?.refreshToken && cur.refreshToken !== rt) {
+            rt = cur.refreshToken
+            continue
+          }
+          throw new Error(`refresh → ${r.status}`)
+        }
+      })().finally(() => { rotating = null })
+      return rotating
+    }
+    await page.route('**/auth/refresh-token', async (route) => {
+      try {
+        const token = await liveToken()
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            message: 'access token refreshed successfully',
+            data: { access_token: token, refresh_token: 'capture-refresh' },
+          }),
+        })
+      } catch (e) {
+        console.log('  ! token refresh failed:', e.message)
+        await route.fulfill({ status: 401, body: '{}' })
+      }
     })
     console.log('injecting session (ACCESS_TOKEN)…')
   } else {
@@ -166,17 +219,41 @@ async function main() {
     console.log(`capturing ${path}…`)
     await goto(page, `${APP}${path}`)
     await waitForContent(page)
+    if (name === 'app-storefront-settings') {
+      // The storefront link input renders the dev origin — swap to prod.
+      await page.evaluate(() => {
+        for (const el of document.querySelectorAll('input, [readonly]')) {
+          const v = 'value' in el ? el.value : el.textContent
+          if (v && v.includes('localhost')) {
+            const next = v.replace(/https?:\/\/localhost:\d+/g, 'https://gitshop.co')
+            if ('value' in el) el.value = next
+            else el.textContent = next
+          }
+        }
+        for (const el of document.querySelectorAll('*')) {
+          if (el.children.length === 0 && el.textContent?.includes('localhost')) {
+            el.textContent = el.textContent.replace(/localhost:\d+/g, 'gitshop.co')
+          }
+        }
+      })
+      await page.waitForTimeout(300)
+    }
     await shot(page, name)
   }
 
   // Repo detail — navigate straight to the first repo card's href (click
-  // targets in card menus can win over the card link).
+  // targets in card menus can win over the card link). REPO_ID falls back to
+  // a direct URL when the account has no repos of its own.
   console.log('capturing repo detail…')
   await goto(page, `${APP}/repos`)
   await waitForContent(page)
   try {
-    await page.waitForSelector('a[href*="/repos/"]', { timeout: 8000 })
-    const href = await page.locator('a[href*="/repos/"]').first().getAttribute('href')
+    let href = null
+    try {
+      await page.waitForSelector('a[href*="/repos/"]', { timeout: 8000 })
+      href = await page.locator('a[href*="/repos/"]').first().getAttribute('href')
+    } catch { /* fall through to REPO_ID */ }
+    href ??= process.env.REPO_ID ? `/repos/${process.env.REPO_ID}` : null
     if (!href) throw new Error('no href')
     await goto(page, `${APP}${href}`)
     // Wait for the tab bar — the "Cannot open this repo" state fires while
@@ -206,13 +283,15 @@ async function main() {
   for (const [path, name] of sfShots) {
     console.log(`capturing ${path}…`)
     await goto(page, `${APP}${path}`)
-    await settle(page, 1800)
+    await waitForContent(page, 'body')
+    await settle(page, 1200)
     await shot(page, name, { full: true })
   }
 
   // Product detail — first product link on the all-products page.
   await goto(page, `${APP}/store.html/${SLUG}/products`)
-  await settle(page, 1800)
+  await waitForContent(page, 'body')
+  await settle(page, 1200)
   try {
     await page.waitForSelector('a[href*="/p/"]', { timeout: 8000 })
     await page.locator('a[href*="/p/"]').first().click()

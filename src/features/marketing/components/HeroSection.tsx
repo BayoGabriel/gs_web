@@ -36,7 +36,7 @@ export function HeroSection() {
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="rounded-xl border border-border bg-surface p-3">
             <PhotoSwap
-              slots={['hero_stack_01', 'hero_stack_02', 'hero_stack_03']}
+              slots={['app-dashboard', 'app-storefront-settings', 'app-wallet']}
               priority
               indicators
             />

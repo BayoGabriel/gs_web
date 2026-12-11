@@ -448,3 +448,8 @@ html.js .iv-in {
     transition: none;
   }
 }
+
+/* Theme-aware screenshot variants — Photo renders both <img>s; the site
+   theme (html[data-theme]) picks which one paints. */
+html[data-theme='dark'] .shot-light { display: none; }
+html[data-theme='light'] .shot-dark { display: none; }
